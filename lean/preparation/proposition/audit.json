@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton is included. Its sole degree is zero, so a pair of singleton trees never has a first differing degree.",
+      "clause": "same-order-trees",
+      "conclusion": "The implication from degree comparison to strict independence-polynomial order is tested on every ordered pair satisfying these hypotheses.",
+      "definitions": "SimpleGraph represents undirected loopless adjacency. IsTree requires connectedness and acyclicity.",
+      "dependencies": "Mathlib SimpleGraph on Fin n and SimpleGraph.IsTree, whose fields give connectedness and acyclicity.",
+      "hypotheses": "Both graphs meet the tree predicate on the shared type Fin n. The explicit positivity condition includes every possible order of a nonempty tree.",
+      "nonvacuity": "Figure 15 gives two connected graphs on ten vertices with nine edges apiece. Both are trees and have distinct degree sequences.",
+      "quantifiers": "Each pair has one common positive natural order n. Every such pair of trees can be relabeled on Fin n, preserving all degrees, independent-set counts, and the graph order.",
+      "scope_and_credit": "The source asks the full implication for arbitrary equal-order finite simple trees. The motivating equal-maximum-degree example precedes the question. The question quantifies over trees with potentially different maximum degrees. Question 2 asks about degree-sequence equality under polynomial equality, and Conjectures 1–3 and the starlike totality guess have their own clauses. Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical lists have no witness. A witness of zero has no earlier indices. The getD fallback is unreachable because the lengths are preserved.",
+      "clause": "descending-degree-lexicographic-premise",
+      "conclusion": "A strictly larger entry for G at the earliest difference is precisely the antecedent of Question 1.",
+      "definitions": "The list contains the degree of each vertex, with repetitions, and mergeSort compares b ≤ a to put larger entries first. The first differing entry is larger for G.",
+      "dependencies": "Mathlib SimpleGraph.degree, List.ofFn, length preservation by List.mergeSort, and the natural order on the indices of Fin n.",
+      "hypotheses": "The lists both have length n from List.ofFn followed by sorting, so every accessed Fin n index is in bounds.",
+      "nonvacuity": "The descending lists of G10 and P5* begin with 4 and 3, respectively, so the required witness is i = 0.",
+      "quantifiers": "A witness index i is chosen from Fin n. For every index j strictly before i the two entries must agree.",
+      "scope_and_credit": "Oboudi defines descending degree sequences on p. 15 and the same lexicographic direction in §5, p. 9. Beaton and Cameron state their convention with ascending lists. For Oboudi's descending lists the comparison follows directly from the two maximum degrees. Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes a constant coefficient of one. Sizes above n have zero coefficient, so truncating the sum at n preserves the polynomial.",
+      "clause": "independent-set-counting-polynomial",
+      "conclusion": "The polynomial used both for equality and for evaluation is the ordinary independence polynomial of the original paper.",
+      "definitions": "indepSetFinset r contains the independent subsets of cardinality r. Its cardinality, cast from a natural number into ℝ, is the coefficient of X^r.",
+      "dependencies": "Mathlib SimpleGraph.indepSetFinset, Finset.range, coefficient embedding Polynomial.C, and monomials given by powers of Polynomial.X.",
+      "hypotheses": "The ambient vertex type is Fin n. Decidability of each adjacency relation is supplied classically in the target and imposes no extra graph hypothesis.",
+      "nonvacuity": "At n = 1 the polynomial is 1 + X. The order-ten witnesses both have strictly positive coefficients through degree five and zero coefficients afterward.",
+      "quantifiers": "The sum runs over every natural cardinality r from zero through the common number n of vertices.",
+      "scope_and_credit": "Oboudi defines the polynomial in §1, p. 2. Summing to n rather than the independence number only inserts zero terms. Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes both endpoints. Every polynomial here has constant term one, and the other coefficients are nonnegative, so any real root is negative. Equality of the two polynomials rules out strictness.",
+      "clause": "strict-independence-polynomial-order",
+      "conclusion": "The target asserts GraphGreater G H in that order, retaining polynomial distinctness and the weak inequality across the entire interval.",
+      "definitions": "Polynomial inequality is inequality of objects in ℝ[X]. The other conjunct is the weak pointwise comparison on Set.Icc ξ 0, with ξ determined by the first graph G.",
+      "dependencies": "Mathlib real polynomial evaluation, IsGreatest for the full real zero set, Set.Icc for the closed interval, and SimpleGraph.indepSetFinset for the polynomial.",
+      "hypotheses": "The two graphs are the ordered pair of trees satisfying the descending degree comparison. Theorem 1 of the source supplies real-root existence for nonempty graphs.",
+      "nonvacuity": "Direct enumeration of the two ten-vertex trees in Figure 15 gives the common polynomial 1 + 10x + 36x² + 59x³ + 45x⁴ + 13x⁵. Placing G10 first gives degree comparison at index zero because its maximum degree is 4 and that of P5* is 3. The common polynomial excludes strict comparison and gives the written negative answer.",
+      "quantifiers": "The witness ξ must belong to the real zero set of I(G,X) and dominate every member of that set. For every real x in the resulting closed interval the pointwise inequality is required.",
+      "scope_and_credit": "The graph order is defined in Oboudi §§1 and 3, pp. 2 and 3–4, and its strict form is the conclusion of Question 1. Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f6f50ee78f1bb7cc90676055fa182eb30614fa81c21e6c79ba0a8066b56b4f5",
+  "repository": "lean4human/L4H-20261208-231932-7902-OboudiDegreeSequenceIndependenceOrder",
+  "reviewer_operation": "site-review-UeMDYLlzlIbelNZJExTDnMEo_MCRlxavlXst3F2Z4-A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42. The full Question 1 appears after Corollary 4 and the definition of D_G. Section 5, p. 9, fixes lexicographic comparison. Sections 1–3, pp. 1–4, define the polynomial and graph order and explain existence of the greatest real root. The source asks the full implication for arbitrary equal-order finite simple trees. The motivating equal-maximum-degree example precedes the question. The question quantifies over trees with potentially different maximum degrees. Question 2 asks about degree-sequence equality under polynomial equality, and Conjectures 1–3 and the starlike totality guess have their own clauses. Direct enumeration of the two ten-vertex trees in Figure 15 gives the common polynomial 1 + 10x + 36x² + 59x³ + 45x⁴ + 13x⁵. Placing G10 first gives degree comparison at index zero because its maximum degree is 4 and that of P5* is 3. The common polynomial excludes strict comparison and gives the written negative answer.",
+  "source_digest": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37",
+  "target_id": "proposition"
+}
