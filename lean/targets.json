@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-231932-7902-OboudiDegreeSequenceIndependenceOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $T_1$ and $T_2$ be arbitrary finite simple trees of order $n$. Write $D_{T_i}$ for the degree sequence of $T_i$, arranged in nonincreasing order. Does\n$$D_{T_1}\\succ D_{T_2}\\quad\\Longrightarrow\\quad T_1\\succ T_2$$\nhold for every such pair, with both strict comparisons defined below?",
+          "title": "Oboudi’s Question 1 on degree sequences and strict independence-polynomial order",
+          "value": "The question tests whether the lexicographic information in the entire vertex-degree sequence determines strict comparison of independence polynomials for equal-order trees. The requirement of distinct polynomials makes independence-equivalent trees with different degree sequences decisive counterexamples."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $T_1$ 和 $T_2$ 为任意两棵各含 $n$ 个顶点的有限简单树。记 $D_{T_i}$ 为 $T_i$ 的非递增度序列。对每一对这样的树，下述蕴含是否成立？\n$$D_{T_1}\\succ D_{T_2}\\quad\\Longrightarrow\\quad T_1\\succ T_2.$$\n两个严格比较的定义见下文。",
+          "title": "Oboudi 问题 1——度序列与独立多项式严格序",
+          "value": "本题询问同阶树的完整度序列的字典序能否决定独立多项式的严格比较。严格图序要求多项式不同，因此具有不同度序列但独立多项式相同的树可以直接否证该命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "§6, Question 1, printed p. 15 (PDF p. 15), immediately after Corollary 4 and the definition of the degree sequence D_G.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Reza Oboudi posed Question 1 in his 13 March 2013 preprint. Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.1 and Figure 15 on p. 20, retained in v2 (28 June 2022). Their text orders degree sequences nondecreasingly. For Oboudi's original nonincreasing convention, take T_1=G_10 and T_2=P_5^*. Both trees have ten vertices. Their maximum degrees are 4 and 3, respectively, making D_{T_1} strictly lexicographically greater at the first entry. Their common independence polynomial is 1+10x+36x^2+59x^3+45x^4+13x^5. Equal polynomials exclude either strict graph comparison, so the example refutes the original universally quantified implication as well.",
+        "revision": "b7c5b45e40b1492c4b13116df23c759a0058dbb3",
+        "sha256": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37"
+      },
+      "state": "preparing",
+      "target_digest": "91f9a6cd1d835f2239d27f5c6b2324d16717ed5f7e40b153163751d0679e7063"
+    }
+  }
 }
