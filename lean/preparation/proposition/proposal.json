@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $T_1$ and $T_2$ be arbitrary finite simple trees of order $n$.",
+      "id": "same-order-trees",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ (G H : SimpleGraph (Fin n)),\n    G.IsTree → H.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Oboudi's strict lexicographic comparison $D_G\\succ D_H$ means that there is a $j\\in\\{1,\\ldots,n\\}$ with $d_j>e_j$ and $d_i=e_i$ for every $i<j$.",
+      "id": "descending-degree-lexicographic-premise",
+      "lean_fragment": "∃ i : Fin n,\n    (OboudiDegreeSequenceOrder.degreeSequence H).getD i.val 0 <\n      (OboudiDegreeSequenceOrder.degreeSequence G).getD i.val 0 ∧\n    ∀ j : Fin n, j < i →\n      (OboudiDegreeSequenceOrder.degreeSequence G).getD j.val 0 =\n        (OboudiDegreeSequenceOrder.degreeSequence H).getD j.val 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty finite simple graph $G$, let $I(G,x)=\\sum_{r=0}^{n}s_r(G)x^r$, where $s_r(G)$ counts independent vertex sets of size $r$, including the empty set for $r=0$.",
+      "id": "independent-set-counting-polynomial",
+      "lean_fragment": "∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$G\\succ H\\quad\\Longleftrightarrow\\quad I(G,x)\\ne I(H,x)\\ \\text{as polynomials and}\\ I(G,x)\\le I(H,x)\\ \\text{for every }x\\in[\\xi(G),0].$$",
+      "id": "strict-independence-polynomial-order",
+      "lean_fragment": "OboudiDegreeSequenceOrder.independencePolynomial G ≠\n    OboudiDegreeSequenceOrder.independencePolynomial H ∧\n    ∃ ξ : ℝ, IsGreatest {x | (OboudiDegreeSequenceOrder.independencePolynomial G).eval x = 0} ξ ∧\n      ∀ x ∈ Set.Icc ξ 0,\n        (OboudiDegreeSequenceOrder.independencePolynomial G).eval x ≤\n          (OboudiDegreeSequenceOrder.independencePolynomial H).eval x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7c5b45e40b1492c4b13116df23c759a0058dbb3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the universal implication using precisely the original descending degree convention and strict graph order. The published pair with equal polynomials gives a negative answer.",
+      "credit": "Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42.",
+      "motivation": "Oboudi asks whether lexicographic information from all vertex degrees determines strict independence-polynomial comparison for trees of a shared order.",
+      "statement": "For every positive integer $n$, let $T_1$ and $T_2$ be arbitrary finite simple trees of order $n$. Write $D_{T_i}$ for the degree sequence of $T_i$, arranged in nonincreasing order. Does\n$$D_{T_1}\\succ D_{T_2}\\quad\\Longrightarrow\\quad T_1\\succ T_2$$\nhold for every such pair, with both strict comparisons defined below?",
+      "title": "Oboudi’s Question 1 on degree sequences and strict independence-polynomial order"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原文的全称蕴含和两种严格比较。文献中的两棵十顶点树首项度数不同、独立多项式相同，因而给出否定答案。",
+      "credit": "Mohammad Reza Oboudi 在 2013 年 3 月 13 日提交的 arXiv:1303.3222v1 第 15 页第 6 节提出问题 1。Iain Beaton 和 Ben Cameron 在 2020 年 6 月 9 日提交的 arXiv:2006.05511v1 第 4 节问题 4.1 和图 15 给出反例。修订版和期刊版均保留该反例。",
+      "motivation": "Oboudi 询问同阶树的完整度序列按非递增顺序比较后，能否决定独立多项式的严格图序。",
+      "statement": "对每个正整数 $n$，设 $T_1$ 和 $T_2$ 为任意两棵各含 $n$ 个顶点的有限简单树。记 $D_{T_i}$ 为 $T_i$ 的非递增度序列。对每一对这样的树，下述蕴含是否成立？\n$$D_{T_1}\\succ D_{T_2}\\quad\\Longrightarrow\\quad T_1\\succ T_2.$$\n两个严格比较的定义见下文。",
+      "title": "Oboudi 问题 1——度序列与独立多项式严格序"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-231932-7902-OboudiDegreeSequenceIndependenceOrder",
+  "review_scope": {
+    "boundary_cases": "n = 0 is excluded by connectedness of trees. For n = 1 the sorts agree and the antecedent is false. Independent subsets of size zero are counted. Both ends of the root interval are included.",
+    "correspondence": {
+      "conclusion": "I(G,X) differs from I(H,X), and I(G,x) ≤ I(H,x) throughout [ξ(G),0], where ξ(G) is the greatest real root of I(G,X).",
+      "correspondence": "The bilingual portal statement and frozen Lean file preserve the arbitrary equal-order tree quantifier, the antecedent ordering and the strict graph-order conclusion in the direction stated by Oboudi.",
+      "definitions": "Use the descending list of all degrees, strict lexicographic comparison, the ordinary independent-set-counting polynomial, and the original weak graph comparison plus polynomial distinctness.",
+      "hypotheses": "Both quantified graphs are finite simple trees with the same positive order, and the first must have the strictly greater descending degree sequence.",
+      "reviewer": "site-review-UeMDYLlzlIbelNZJExTDnMEo_MCRlxavlXst3F2Z4-A",
+      "scope": "The source asks the full implication for arbitrary equal-order finite simple trees. The motivating equal-maximum-degree example precedes the question. The question quantifies over trees with potentially different maximum degrees. Question 2 asks about degree-sequence equality under polynomial equality, and Conjectures 1–3 and the starlike totality guess have their own clauses.",
+      "source_statement": "Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42. Question 1 asks whether D(T₁) ≻ D(T₂) implies T₁ ≻ T₂ for trees of common order n."
+    },
+    "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.degree, SimpleGraph.indepSetFinset, List.ofFn and List.mergeSort, Polynomial.eval, IsGreatest, and Set.Icc.",
+    "domains": "Each pair has one common positive natural order n. Every such pair of trees can be relabeled on Fin n, preserving all degrees, independent-set counts, and the graph order. Polynomial coefficients are interpreted in ℝ and the root and comparison variable range over ℝ.",
+    "nonvacuity": "Direct enumeration of the two ten-vertex trees in Figure 15 gives the common polynomial 1 + 10x + 36x² + 59x³ + 45x⁴ + 13x⁵. Placing G10 first gives degree comparison at index zero because its maximum degree is 4 and that of P5* is 3. The common polynomial excludes strict comparison and gives the written negative answer.",
+    "preparer": "site-publication-b7c5b45e40b1492c4b13116df23c759a0058dbb3",
+    "reviewer": "site-review-UeMDYLlzlIbelNZJExTDnMEo_MCRlxavlXst3F2Z4-A",
+    "source_sha256": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37",
+    "target_digest": "91f9a6cd1d835f2239d27f5c6b2324d16717ed5f7e40b153163751d0679e7063"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "§6, Question 1, printed p. 15 (PDF p. 15), immediately after Corollary 4 and the definition of the degree sequence D_G.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Reza Oboudi posed Question 1 in his 13 March 2013 preprint. Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.1 and Figure 15 on p. 20, retained in v2 (28 June 2022). Their text orders degree sequences nondecreasingly. For Oboudi's original nonincreasing convention, take T_1=G_10 and T_2=P_5^*. Both trees have ten vertices. Their maximum degrees are 4 and 3, respectively, making D_{T_1} strictly lexicographically greater at the first entry. Their common independence polynomial is 1+10x+36x^2+59x^3+45x^4+13x^5. Equal polynomials exclude either strict graph comparison, so the example refutes the original universally quantified implication as well.",
+    "revision": "b7c5b45e40b1492c4b13116df23c759a0058dbb3",
+    "sha256": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37"
+  },
+  "source_digest": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37",
+  "sources": {
+    "README.md": {
+      "sha256": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.List.Sort\nimport Mathlib.Topology.Algebra.Polynomial\n\nopen Finset Polynomial SimpleGraph\nopen scoped Polynomial\n\n/-- The list of all vertex degrees, sorted in nonincreasing order. -/\ndef OboudiDegreeSequenceOrder.degreeSequence {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : List ℕ :=\n  (List.ofFn fun v : Fin n => G.degree v).mergeSort (fun a b => decide (b ≤ a))\n\n/-- The first differing entry of the two sorted degree sequences is greater for G. -/\ndef OboudiDegreeSequenceOrder.DegreeLexGreater {n : ℕ} (G H : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] [DecidableRel H.Adj] : Prop :=\n  ∃ i : Fin n,\n    (OboudiDegreeSequenceOrder.degreeSequence H).getD i.val 0 <\n      (OboudiDegreeSequenceOrder.degreeSequence G).getD i.val 0 ∧\n    ∀ j : Fin n, j < i →\n      (OboudiDegreeSequenceOrder.degreeSequence G).getD j.val 0 =\n        (OboudiDegreeSequenceOrder.degreeSequence H).getD j.val 0\n\n/-- The coefficient of X^r counts independent vertex sets of cardinality r. -/\nnoncomputable def OboudiDegreeSequenceOrder.independencePolynomial {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ[X] :=\n  ∑ r ∈ range (n + 1), C ((G.indepSetFinset r).card : ℝ) * X ^ r\n\n/-- Oboudi's strict graph order, with the greatest real root of G as left endpoint. -/\ndef OboudiDegreeSequenceOrder.GraphGreater {n : ℕ} (G H : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] [DecidableRel H.Adj] : Prop :=\n  OboudiDegreeSequenceOrder.independencePolynomial G ≠\n    OboudiDegreeSequenceOrder.independencePolynomial H ∧\n    ∃ ξ : ℝ, IsGreatest {x | (OboudiDegreeSequenceOrder.independencePolynomial G).eval x = 0} ξ ∧\n      ∀ x ∈ Set.Icc ξ 0,\n        (OboudiDegreeSequenceOrder.independencePolynomial G).eval x ≤\n          (OboudiDegreeSequenceOrder.independencePolynomial H).eval x\n\n/-- Oboudi, arXiv:1303.3222v1, §6, Question 1. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ), 0 < n → ∀ (G H : SimpleGraph (Fin n)),\n    G.IsTree → H.IsTree →\n      OboudiDegreeSequenceOrder.DegreeLexGreater G H → OboudiDegreeSequenceOrder.GraphGreater G H\n",
+    "state": "preparing",
+    "target_digest": "91f9a6cd1d835f2239d27f5c6b2324d16717ed5f7e40b153163751d0679e7063"
+  },
+  "target_id": "proposition"
+}

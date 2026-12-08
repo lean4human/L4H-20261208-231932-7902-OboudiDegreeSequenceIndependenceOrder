@@ -24,6 +24,30 @@
           "value": "本题询问同阶树的完整度序列的字典序能否决定独立多项式的严格比较。严格图序要求多项式不同，因此具有不同度序列但独立多项式相同的树可以直接否证该命题。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 0 is excluded by connectedness of trees. For n = 1 the sorts agree and the antecedent is false. Independent subsets of size zero are counted. Both ends of the root interval are included.",
+        "correspondence": {
+          "conclusion": "I(G,X) differs from I(H,X), and I(G,x) ≤ I(H,x) throughout [ξ(G),0], where ξ(G) is the greatest real root of I(G,X).",
+          "correspondence": "The bilingual portal statement and frozen Lean file preserve the arbitrary equal-order tree quantifier, the antecedent ordering and the strict graph-order conclusion in the direction stated by Oboudi.",
+          "definitions": "Use the descending list of all degrees, strict lexicographic comparison, the ordinary independent-set-counting polynomial, and the original weak graph comparison plus polynomial distinctness.",
+          "hypotheses": "Both quantified graphs are finite simple trees with the same positive order, and the first must have the strictly greater descending degree sequence.",
+          "reviewer": "site-review-UeMDYLlzlIbelNZJExTDnMEo_MCRlxavlXst3F2Z4-A",
+          "scope": "The source asks the full implication for arbitrary equal-order finite simple trees. The motivating equal-maximum-degree example precedes the question. The question quantifies over trees with potentially different maximum degrees. Question 2 asks about degree-sequence equality under polynomial equality, and Conjectures 1–3 and the starlike totality guess have their own clauses.",
+          "source_statement": "Mohammad Reza Oboudi posed §6 Question 1 in arXiv:1303.3222v1, p. 15, submitted 13 March 2013. Iain Beaton and Ben Cameron gave the ten-vertex counterexample in arXiv:2006.05511v1, §4 Question 4.1 and Figure 15, pp. 19–20, submitted 9 June 2020. It is retained in v2 and in their journal edition, §3 Question 2 and Figure 14 on p. 42. Question 1 asks whether D(T₁) ≻ D(T₂) implies T₁ ≻ T₂ for trees of common order n."
+        },
+        "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.degree, SimpleGraph.indepSetFinset, List.ofFn and List.mergeSort, Polynomial.eval, IsGreatest, and Set.Icc.",
+        "domains": "Each pair has one common positive natural order n. Every such pair of trees can be relabeled on Fin n, preserving all degrees, independent-set counts, and the graph order. Polynomial coefficients are interpreted in ℝ and the root and comparison variable range over ℝ.",
+        "evidence": {
+          "audit_sha256": "3501c2f4a0f3b2c928abda3fdbccc62f48d94c8c61975456f1df2ce2eec1e654",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f6f50ee78f1bb7cc90676055fa182eb30614fa81c21e6c79ba0a8066b56b4f5"
+        },
+        "nonvacuity": "Direct enumeration of the two ten-vertex trees in Figure 15 gives the common polynomial 1 + 10x + 36x² + 59x³ + 45x⁴ + 13x⁵. Placing G10 first gives degree comparison at index zero because its maximum degree is 4 and that of P5* is 3. The common polynomial excludes strict comparison and gives the written negative answer.",
+        "preparer": "site-publication-b7c5b45e40b1492c4b13116df23c759a0058dbb3",
+        "reviewer": "site-review-UeMDYLlzlIbelNZJExTDnMEo_MCRlxavlXst3F2Z4-A",
+        "source_sha256": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37",
+        "target_digest": "91f9a6cd1d835f2239d27f5c6b2324d16717ed5f7e40b153163751d0679e7063"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "b7c5b45e40b1492c4b13116df23c759a0058dbb3",
         "sha256": "7c7c2962214ca492f9453e35f2ee9976a15c1ddb1c765d6fe58312ddd44c2d37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91f9a6cd1d835f2239d27f5c6b2324d16717ed5f7e40b153163751d0679e7063"
     }
   }
